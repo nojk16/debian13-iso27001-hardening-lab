@@ -1,0 +1,44 @@
+================================================================================
+EVIDENCIA 00 - BASELINE INICIAL (ANTES DEL HARDENING)
+Fecha: lun 28 dic 2026 11:58:04 EST
+Host: noj@debiansan
+Norma: ISO/IEC 27001:2022 (Controles A.8.9, A.8.20, A.8.3, A.8.24)
+================================================================================
+
+--- 1. SISTEMA OPERATIVO Y KERNEL (cat /etc/os-release && uname -r) ---
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+VERSION="13 (trixie)"
+DEBIAN_VERSION_FULL=13.6
+KERNEL=6.12.101+deb13-amd64
+
+--- 2. SERVICIOS Y PUERTOS ESCUCHANDO (sudo ss -tulpn | grep LISTEN) ---
+tcp  LISTEN  0  10   127.0.0.1:53           0.0.0.0:*   users:(("named",pid=722))
+tcp  LISTEN  0  10   192.168.50.238:53      0.0.0.0:*   users:(("named",pid=722))
+tcp  LISTEN  0  100  0.0.0.0:993            0.0.0.0:*   users:(("dovecot",pid=716))
+tcp  LISTEN  0  100  0.0.0.0:995            0.0.0.0:*   users:(("dovecot",pid=716))
+tcp  LISTEN  0  50   0.0.0.0:445            0.0.0.0:*   users:(("smbd",pid=1149))
+tcp  LISTEN  0  100  0.0.0.0:25             0.0.0.0:*   users:(("master",pid=1046))
+tcp  LISTEN  0  128  0.0.0.0:22             0.0.0.0:*   users:(("sshd",pid=737))
+tcp  LISTEN  0  100  0.0.0.0:110            0.0.0.0:*   users:(("dovecot",pid=716))
+tcp  LISTEN  0  100  0.0.0.0:143            0.0.0.0:*   users:(("dovecot",pid=716))
+tcp  LISTEN  0  50   0.0.0.0:139            0.0.0.0:*   users:(("smbd",pid=1149))
+tcp  LISTEN  0  511  0.0.0.0:6379           0.0.0.0:*   users:(("redis-server",pid=724))
+tcp  LISTEN  0  80   0.0.0.0:3306           0.0.0.0:*   users:(("mariadbd",pid=812))
+tcp  LISTEN  0  5    127.0.0.1:953          0.0.0.0:*   users:(("named",pid=722))
+tcp  LISTEN  0  511  *:443                  *:*         users:(("apache2",pid=895))
+tcp  LISTEN  0  32   *:21                   *:*         users:(("vsftpd",pid=738))
+tcp  LISTEN  0  511  *:80                   *:*         users:(("apache2",pid=895))
+
+--- 3. USUARIOS CON SHELL INTERACTIVA (grep -E 'sh$' /etc/passwd) ---
+root:x:0:0:root:/root:/bin/bash
+noj:x:1000:1000:jonathan,,,:/home/noj:/bin/bash
+jonathan:x:1001:1001::/home/jonathan:/bin/bash
+kjon:x:1002:1002:john Ethan,,XXXX-XXXX,:/home/kjon:/bin/bash
+jonaadmin:x:1003:1003:jonat,,,:/home/jonaadmin:/bin/bash
+noriega:x:1004:1004:Noriega Dictador,,,:/home/noriega:/bin/bash
+
+--- 4. HALLAZGOS INICIALES ---
+- 7 servicios innecesarios o expuestos en 0.0.0.0: vsftpd (21), dovecot (110/143/993/995),
+  postfix/master (25), smbd (139/445), bind9/named (53/953), redis-server (6379), mariadbd (3306).
+- apache2 ocupa los puertos 80/443 (se definirá migración a Nginx).
+- 6 cuentas con /bin/bash activa (pendiente revisión de accesos bajo A.5.18 / A.8.3).
