@@ -1,0 +1,24 @@
+================================================================================
+EVIDENCIA 01 - REMEDIACIÓN CONTROL A.8.9 (MINIMIZACIÓN DE SERVICIOS)
+Fecha: 28 dic 2026
+Host: noj@debiansan
+Norma: ISO/IEC 27001:2022 - Anexo A.8.9 (Gestión de configuración)
+================================================================================
+
+--- 1. ACCIONES EJECUTADAS ---
+1) Se detuvieron y deshabilitaron 9 servicios innecesarios o inseguros:
+   sudo systemctl disable --now vsftpd dovecot postfix smbd nmbd bind9 redis-server mariadb apache2
+2) Al verificar puertos abiertos, se detectó que el daemon DNS 'named' (PID 722)
+   continuaba en ejecución en los puertos 53 y 953, por lo que se detuvo y
+   deshabilitó explícitamente:
+   sudo systemctl stop named && sudo systemctl disable named
+
+--- 2. VERIFICACIÓN FINAL (sudo ss -tulpn | grep LISTEN) ---
+tcp  LISTEN  0  128  0.0.0.0:22  0.0.0.0:*  users:(("sshd",pid=737,fd=6))
+tcp  LISTEN  0  128  [::]:22     [::]:*     users:(("sshd",pid=737,fd=7))
+
+--- 3. CONCLUSIÓN ---
+La superficie de ataque se redujo de 9 servicios expuestos (FTP, correo, Samba,
+DNS, Redis, MariaDB y Apache2) a únicamente el servicio de administración remota
+(sshd / puerto 22). El servidor queda listo para hardening de SSH (A.8.3) y
+despliegue seguro de Nginx (A.8.20 / A.8.24).
