@@ -1,0 +1,21 @@
+================================================================================
+EVIDENCIA 02 - REMEDIACIÓN CONTROL A.8.3 (HARDENING DE SSH)
+Fecha: 28 dic 2026
+Host: noj@debiansan
+Norma: ISO/IEC 27001:2022 - Anexo A.8.3 (Restricción de acceso)
+================================================================================
+
+--- 1. ARCHIVO APLICADO ---
+/etc/ssh/sshd_config.d/99-iso27001-hardening.conf
+(Copia de referencia en configs/99-iso27001-hardening.conf)
+
+--- 2. VERIFICACIÓN DE SINTAXIS ---
+sudo sshd -t -> Sin errores (código de salida 0)
+
+--- 3. CONFIGURACIÓN ACTIVA EN MEMORIA (sudo sshd -T | grep -E ...) ---
+(Pega aquí la salida exacta del paso 4)
+
+--- 4. CONCLUSIÓN ---
+Se bloqueó el acceso remoto directo de root y se limitaron los intentos y
+tiempos de autenticación, reduciendo el riesgo de fuerza bruta y abuso de
+túneles SSH.
