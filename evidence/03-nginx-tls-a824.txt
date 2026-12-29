@@ -1,0 +1,32 @@
+================================================================================
+EVIDENCIA 03 - REMEDIACIÓN CONTROL A.8.24 (CRIPTOGRAFÍA / HTTPS EN NGINX)
+Fecha: 28 dic 2026
+Host: noj@debiansan
+Norma: ISO/IEC 27001:2022 - Anexo A.8.24 (Uso de criptografía)
+================================================================================
+
+--- 1. GENERACIÓN DE CERTIFICADO TLS AUTOFIRMADO ---
+Comando:
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+  -keyout /etc/ssl/private/nginx-iso27001.key \
+  -out /etc/ssl/certs/nginx-iso27001.crt \
+  -subj "/C=PA/ST=Chiriqui/L=David/O=ISO27001-Lab/CN=debiansan.local"
+
+Permisos aplicados a la llave privada:
+chmod 600 /etc/ssl/private/nginx-iso27001.key
+(Solo lectura/escritura para root).
+
+--- 2. CONFIGURACIÓN DEL VIRTUAL HOST ---
+Archivo: /etc/nginx/sites-available/iso27001-lab.conf
+Enlace activo: /etc/nginx/sites-enabled/iso27001-lab.conf
+(Copia de referencia en configs/nginx-iso27001-lab.conf)
+
+Medidas aplicadas:
+- Redirección 301 obligatoria de HTTP (80) a HTTPS (443).
+- Protocolos restringidos a TLSv1.2 y TLSv1.3.
+- Ocultamiento de versión con 'server_tokens off;'.
+- Cabeceras de seguridad: X-Frame-Options "DENY" y X-Content-Type-Options "nosniff".
+
+--- 3. CONCLUSIÓN ---
+El tráfico web del servidor queda cifrado en tránsito, mitigando riesgos de
+interceptación (MitM) y reduciendo la exposición de metadatos del servidor.
