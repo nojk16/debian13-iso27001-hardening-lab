@@ -21,11 +21,9 @@ New profiles: skip
 
 To                         Action      From
 --                         ------      ----
-2222/tcp                   ALLOW IN    Anywhere
 22/tcp                     ALLOW IN    Anywhere                   # SSH - CONTROL A.8.3
 80/tcp                     ALLOW IN    Anywhere                   # HTTP redirect - CONTROL A.8.24
 443/tcp                    ALLOW IN    Anywhere                   # HTTPS Nginx - CONTROL A.8.24
-2222/tcp (v6)              ALLOW IN    Anywhere (v6)
 22/tcp (v6)                ALLOW IN    Anywhere (v6)              # SSH - CONTROL A.8.3
 80/tcp (v6)                ALLOW IN    Anywhere (v6)              # HTTP redirect - CONTROL A.8.24
 443/tcp (v6)               ALLOW IN    Anywhere (v6)              # HTTPS Nginx - CONTROL A.8.24
