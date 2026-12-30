@@ -1,0 +1,35 @@
+================================================================================
+EVIDENCIA 04 - REMEDIACIÓN CONTROL A.8.20 (FIREWALL UFW)
+Fecha: 30 dic 2026
+Host: noj@debiansan
+Norma: ISO/IEC 27001:2022 - Anexo A.8.20 (Seguridad de redes)
+================================================================================
+
+--- 1. POLÍTICAS Y REGLAS APLICADAS ---
+ufw default deny incoming
+ufw default allow outgoing
+ufw allow 22/tcp comment 'SSH - CONTROL A.8.3'
+ufw allow 80/tcp comment 'HTTP redirect - CONTROL A.8.24'
+ufw allow 443/tcp comment 'HTTPS Nginx - CONTROL A.8.24'
+ufw enable
+
+--- 2. VERIFICACIÓN (ufw status verbose) ---
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+2222/tcp                   ALLOW IN    Anywhere
+22/tcp                     ALLOW IN    Anywhere                   # SSH - CONTROL A.8.3
+80/tcp                     ALLOW IN    Anywhere                   # HTTP redirect - CONTROL A.8.24
+443/tcp                    ALLOW IN    Anywhere                   # HTTPS Nginx - CONTROL A.8.24
+2222/tcp (v6)              ALLOW IN    Anywhere (v6)
+22/tcp (v6)                ALLOW IN    Anywhere (v6)              # SSH - CONTROL A.8.3
+80/tcp (v6)                ALLOW IN    Anywhere (v6)              # HTTP redirect - CONTROL A.8.24
+443/tcp (v6)               ALLOW IN    Anywhere (v6)              # HTTPS Nginx - CONTROL A.8.24
+
+--- 3. CONCLUSIÓN ---
+Se implementó un firewall host-based con política de denegación por defecto para
+tráfico entrante, permitiendo únicamente los servicios requeridos (SSH y HTTP/HTTPS).
